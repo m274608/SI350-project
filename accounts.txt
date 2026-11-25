@@ -1,5 +1,6 @@
-email	password
-coop@r	$2y$10$HQNQMilMp5Ez6vexIbd7UewqZ2hgc75v86HkrpE0gD5hlOTbEABlS
-matt@g	$2y$10$.9os6e.sVKdAbyHC9SKJ7uriPO42O4JetEAyEnyjV2aMqCY1kkyJi
-john@m	$2y$10$.6qxZ62ZnOlqg863mKmRI.d5rDmnSigAOjv6lYbpqyrYHCsfiWQSa
-gabb@2	$2y$10$vwYDCer2vku/K4FA5eH7Ou364wLGPU26MfQmC8gmtzB125nOlKaYm	non-admin	active
+email	password    admin   
+coop@r	$2y$10$HQNQMilMp5Ez6vexIbd7UewqZ2hgc75v86HkrpE0gD5hlOTbEABlS    non-admin
+matt@g	$2y$10$.9os6e.sVKdAbyHC9SKJ7uriPO42O4JetEAyEnyjV2aMqCY1kkyJi    non-admin
+john@m	$2y$10$.6qxZ62ZnOlqg863mKmRI.d5rDmnSigAOjv6lYbpqyrYHCsfiWQSa    non-admin
+gabb@2	$2y$10$vwYDCer2vku/K4FA5eH7Ou364wLGPU26MfQmC8gmtzB125nOlKaYm	admin
+gab@2	$2y$10$iRCUQzfN9YJ9O6zq9WlKL.TYbNZSu5RIaWo0Rbagv.8yZJW4dCZ6C	non-admin

@@ -5,6 +5,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
+    $admin = $_POST['admin'] ?? '';
 
     if (empty($email) || empty($password)) {
         echo "Enter an email and password.";
@@ -32,28 +33,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $storedEmail = $fields[0] ?? '';
         $storedPassword = $fields[1] ?? '';
-
+        $storedRole = strtolower($fields[2] ?? '');
         if ($storedEmail === $email &&
             password_verify($password, $storedPassword)) {
 
             $isMatch = true;
+            $isAdmin = ($storedRole === "admin");
             break;
         }
     }
 
-    if ($isMatch) {
+  if ($isMatch) {
+    session_regenerate_id(true);
+    $_SESSION['email'] = $email;
+    $_SESSION['admin'] = $isAdmin;
 
-        session_regenerate_id(true);
-        $_SESSION['email'] = $email;
-        // https://www.php.net/manual/en/function.session-regenerate-id.php
-
-        header("Location: rent.php");
-        exit;
-
-    } else {
-
-        echo "Invalid email or password.";
-        echo "<br><a href='login.html'>Try again</a>";
-    }
+    header("Location: " . ($isAdmin ? "admin.php" : "rent.php"));
+    exit;
+} else {
+    echo "Invalid email or password.";
+    echo "<br><a href='login.html'>Try again</a>";
 }
+}
+ 
 ?>

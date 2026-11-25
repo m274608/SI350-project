@@ -1,5 +1,8 @@
-
 <?php
+session_start();
+if (empty($_SESSION['email'])) {
+    header("Location: login.html");
+    exit;}
 $file = "rentals.txt";
 $email = trim($_POST["email"] ?? "");
 $message = "";
@@ -11,7 +14,7 @@ $prices = [
     7 => 250
 ];
 
-if (isset($_POST["extend"]) && file_exists($file)) {
+if (isset($_POST["extend"]) && file_exists($file) && !empty($_SESSION['admin'])) {
 
     $lineNumber = (int)($_POST["line"] ?? -1);
     $extraDays = (int)($_POST["extraDays"] ?? 0);
@@ -24,7 +27,7 @@ if (isset($_POST["extend"]) && file_exists($file)) {
 
             $line = trim($lines[$lineNumber]);
 
-            $pattern = '/^(\S+)\s+(\d+)\s+(.+?)\s+(\d+)\s+(Day|Days|Week|Weeks)\s+(\d{4}-\d{2}-\d{2})\s+(\d+(?:\.\d+)?)$/';
+            $pattern = '/^(\S+)\s+(\d+)\s+(.+?)\s+(\d+)\s+(Day|Days|Week|Weeks)\s+(\d{4}-\d{2}-\d{2})\s+(\d+(?:\.\d+)?)\s+(\S+)$/';
 
             if (preg_match($pattern, $line, $parts)) {
 
@@ -35,6 +38,7 @@ if (isset($_POST["extend"]) && file_exists($file)) {
                 $unit = $parts[5];
                 $startDate = $parts[6];
                 $price = (float)$parts[7];
+                $approved = $parts[8];
 
                 if ($unit == "Week" || $unit == "Weeks") {
                     $days = $days * 7;
@@ -51,7 +55,8 @@ if (isset($_POST["extend"]) && file_exists($file)) {
                         $boardName . " " .
                         $days . " Days " .
                         $startDate . " " .
-                        $price . "\n";
+                        $price . " " .
+                        $approved . "\n";
 
                     if (file_put_contents($file, implode("", $lines), LOCK_EX) !== false) {
                         $message = "Rental extended successfully!";
@@ -72,7 +77,7 @@ if ($email != "" && file_exists($file)) {
 
         $line = trim($line);
 
-        $pattern = '/^(\S+)\s+(\d+)\s+(.+?)\s+(\d+)\s+(Day|Days|Week|Weeks)\s+(\d{4}-\d{2}-\d{2})\s+(\d+(?:\.\d+)?)$/';
+        $pattern = '/^(\S+)\s+(\d+)\s+(.+?)\s+(\d+)\s+(Day|Days|Week|Weeks)\s+(\d{4}-\d{2}-\d{2})\s+(\d+(?:\.\d+)?)\s+(\S+)$/';
 
         if (preg_match($pattern, $line, $parts)) {
 
@@ -97,8 +102,10 @@ if ($email != "" && file_exists($file)) {
                     "board" => $parts[3],
                     "days" => $days,
                     "price" => $parts[7],
+                    "approved" => $parts[8],
                     "pickup" => date("F j, Y g:i A", $pickup),
                     "dropoff" => date("F j, Y g:i A", $dropoff)
+
                 ];
             }
         }
@@ -146,6 +153,7 @@ if ($email != "" && file_exists($file)) {
 <div class="container mt-5">
 
     <h2 class="text-center mb-4">My Rentals</h2>
+    <h3 class="text-center mb-4">Note: Only admins can extend boards, please leave a review to request an extension</h3>
 
     <form method="POST" class="mb-4">
 
@@ -211,7 +219,10 @@ if ($email != "" && file_exists($file)) {
                         Total Price:
                         $<?php echo number_format($rental["price"], 2); ?>
                     </p>
-
+                    <p>
+                        Approved:
+                        <?php echo htmlspecialchars($rental["approved"]); ?>
+                    </p>
                     <hr>
 
                     <h5>Extend Rental</h5>

@@ -1,36 +1,8 @@
-<?php 
+<?php
 session_start();
-if (isset($_SESSION['email'])){
-
-
-$attendance = $_POST['admin'] ?? '';
-$file = "accounts.txt";
-if ($file) {
-
-    $lines = file('accounts.txt');
-    $data = [];
-    $count = 0;
-    foreach ($lines as $line) {
-        $parts = explode("\t", trim($line));
- 
-        if ($parts[9] === $choice){
-            $data[] = [
-            'name' => $parts[0] ?? '',
-            'admin' => $parts[2] ?? '',
-            'status' => $parts[3] ?? '',
-           
-                ];
-                $count = $count + 1;
-          
-        }
-            }
-
-
-if (!empty($data) ){
-$sort_column = array_column($data, 'name');
-if (empty($attendence)){
-
-array_multisort($sort_column, SORT_ASC, $data);}
+if (empty($_SESSION['admin'])) {
+    header("Location: login.html");
+    exit;
 }
 ?>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -64,43 +36,19 @@ array_multisort($sort_column, SORT_ASC, $data);}
   </div>
 </nav>
 
+<div class="container text-center mt-5">
 
-<?php
-echo "<b>Details on how everyone's accounts";
+    <h1>Welcome to the Admin page</h1>
+    <ul>
+      <li>Click here<a href="/~m272058/SI350-project/rentals.php"> to review rentals
+</li>
 
-echo "<div class='table-responsive'>";
-echo "<table id='userTable' class = 'table' border = '1' cellpadding = '5' cellspacing = '0'>";
-echo "<tr><th>Email</th><th>Date</th><th>admin</th><th>Status</th>";
-foreach($data as $row){
-    echo "<tr>";
-    echo "<td>". htmlspecialchars($row['email'] ?? '') . "</td>";
-    echo "<td class = 'role'>". htmlspecialchars($row['admin'] ?? '') . "</td>";
-    echo "<td class='status'>". htmlspecialchars($row['status'] ?? '') . "</td>";
-    echo "<td>";
-    echo "<button class='btn btn-sm btn-warning js-action' data-action=" echo $row['status'] === 'active' ? 'disable' : 'enable';">"
-    echo $row['status'] === 'active' ? 'Disable' : 'Enable';
-    "</button>"
-    "<span class =msg ms-2></span>"
-}
-echo "</table>";
-echo"</div>";
-}else{
-    echo "None admin does not have access to this information";
-}
+  <li> Click here <a href="/~m272058/SI350-project/reviews.html"> to look at reviews
+</li>
 
-exit;
 
-}
-else{
- echo "Login <a class='nav-link' href='/~m274608/SI350/project/login.html'>here</a>";
-}
-  ?>
-<script>
-$(document).ready(function(){
-  $("p").click(function(){
-    $(this).hide();
-  });
-});
-</script>
-<title>Julian's Lab07 createReport</title>
 
+</div>
+
+</body>
+</html>

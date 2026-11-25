@@ -51,6 +51,7 @@ $board = $_POST['board'] ?? ($_GET['board'] ?? '');
 $time = $_POST['time'] ?? '';
 $date = $_POST['date'] ?? '';
 $datetime = DateTime::createFromFormat('!Y-m-d', $date);
+$approved = "no";
 // https://www.geeksforgeeks.org/php/php-datetime-createfromformat-function/
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -159,7 +160,7 @@ if (empty($errors)){
         <a class="nav-link" href="/~m274608/SI350/project/logout.php">Logout</a>
       </li>
         <li class="nav-item">
-        <a class="nav-link" href="/~m274608/SI350/project/account.php">Account</a>
+        <a class="nav-link" href="/~m272058/SI350-project/account.php">Account</a>
       </li>
         <li class="nav-item">
         <a class="nav-link" href="/~m274608/SI350/project/contactus.html">Contact Us</a>
