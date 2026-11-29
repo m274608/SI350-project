@@ -55,8 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <li class="nav-item">
         <a class="nav-link" href="/~m274608/SI350/project/admin.php">Admin Page</a>
       </li>
-            <li class="nav-item">
-        <a class="nav-link" href="/~m274608/SI350/project/writereview.php">Admin Page</a>
+              <li class="nav-item">
+        <a class="nav-link" href="/~m272058/SI350-project/writereview.php">Write Reveiw/Extension</a>
       </li>
     </ul>
   </div>
@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <form method="post" action="writereview.php">
 
 <h3 class="text-center mb-4">Please leave a review or request an extension. If you want an extension include your account email and which board you want extended<br>
-  <textarea name="review" rows="3" cols="25" value="<?php echo htmlspecialchars($_POST['review']); ?>"></textarea>
+  <textarea name="review" rows="3" cols="25"></textarea>
   <br> <input type="submit" value="Submit Form">
   <input type="reset" value="Clear Form">
   <br>

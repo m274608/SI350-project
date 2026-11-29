@@ -32,6 +32,9 @@ if (empty($_SESSION['admin'])) {
        <li class="nav-item">
         <a class="nav-link" href="/~m274608/SI350/project/admin.php">Admin Only</a>
       </li>
+              <li class="nav-item">
+        <a class="nav-link" href="/~m272058/SI350-project/writereview.php">Write Reveiw/Extension</a>
+      </li>
     </ul>
   </div>
 </nav>
@@ -43,7 +46,7 @@ if (empty($_SESSION['admin'])) {
       <li>Click here<a href="/~m272058/SI350-project/rentals.php"> to review rentals
 </li>
 
-  <li> Click here <a href="/~m272058/SI350-project/reviews.html"> to look at reviews
+  <li> Click here <a href="/~m272058/SI350-project/reviews.php"> to look at reviews
 </li>
 
 

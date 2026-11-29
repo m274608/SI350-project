@@ -165,6 +165,12 @@ if (empty($errors)){
         <li class="nav-item">
         <a class="nav-link" href="/~m274608/SI350/project/contactus.html">Contact Us</a>
       </li>
+            <li class="nav-item">
+        <a class="nav-link" href="/~m272058/SI350-project/admin.php">Admin Page</a>
+      </li>
+                    <li class="nav-item">
+        <a class="nav-link" href="/~m272058/SI350-project/writereview.php">Write Reveiw/Extension</a>
+      </li>
     </ul>
   </div>
 </nav>

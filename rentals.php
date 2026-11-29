@@ -19,49 +19,26 @@ if (!file_exists($file)) {
 }
 
 $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-$data = [
-];
+$data = [];
 
 foreach ($lines as $i => $line) {
     $line = trim($line);
     if ($line === '') continue;
 
-  
+    // Skip the header line
     if ($i === 0 && stripos($line, 'email') === 0) continue;
 
+    // Preferred: tab-separated
     $parts = explode("\t", $line);
 
- 
+    // Fallback: whitespace-separated (e.g. "john@m 5 Gun 4 Days 2026-11-20 150 no")
     if (count($parts) < 7) {
         if (preg_match('/^(\S+)\s+(\d+)\s+(.+?)\s+(\d+\s+Days?)\s+(\d{4}-\d{2}-\d{2})\s+(\d+)\s+(\S+)$/i', $line, $m)) {
             $parts = array_slice($m, 1);
         } else {
-            continue;
+            continue; // line doesn't match the expected format
         }
     }
-    if (isset($_POST['approve'])) {
-    $id = (int)($_POST['row'] ?? -1);
-
-    if (isset($data[$id])) {
-        $r = $data[$id];
-        $r['approved'] = trim($_POST['newStatus'] ?? 'no');
-
-        $lines[$r['line']] =
-            $r['email'] . " " . $r['board_id'] . " " . $r['board_name'] . " " .
-            $r['duration'] . " " . $r['start_date'] . " " . $r['price'] . " " .
-            $r['approved'];
-
-        file_put_contents($file, implode("\n", $lines) . "\n", LOCK_EX);
-    }}
-if ($r['approved'] !== 'yes') {
-    echo "<form method='POST'>
-            <input type='hidden' name='row' value='" . $id . "'>
-            Approved: <input type='text' name='newStatus' value='" . htmlspecialchars($r['approved']) . "'>
-            <button type='submit' name='approve'>Save</button>
-        </form>";
-    header("Location: ?row=" . $id);
-    exit;
-}
 
     $data[] = [
         'email'      => trim($parts[0] ?? ''),
