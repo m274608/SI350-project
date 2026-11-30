@@ -120,7 +120,8 @@ if (empty($errors)){
         $boardName,
         $time,
         $date,
-        $price
+        $price,
+        "no"
     ]) . PHP_EOL;
     if (file_put_contents($file, $log_entry, FILE_APPEND | LOCK_EX) !== false) {
         $success = true;
