@@ -1,2 +1,4 @@
 email	board_id	board_name	duration	start_date	price   approved
 gab@2	5	Gun	1 Week	2026-12-01	250
+gab@2	6	Long Phish	3 Days	2026-12-03	100
+gab@2	9	Mid-size Board	1 Day	2026-12-01	50
