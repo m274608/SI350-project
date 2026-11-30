@@ -8,6 +8,8 @@ if (!isset($_SESSION['email'])) {
 }
 
 unset($_SESSION['email']);
+unset($_SESSION['admin']);
+session_destroy();
 
 echo "You have been logged out.";
 echo "<br><a href='login.html'>Go to Login</a>";
