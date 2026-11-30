@@ -43,10 +43,10 @@ if (empty($_SESSION['admin'])) {
 
     <h1>Welcome to the Admin page</h1>
     <ul>
-      <li>Click here<a href="/~m274608/SI350/project/rentals.php"> to review rentals
+      <li>Click <a href="/~m274608/SI350/project/rentals.php">here</a> to review rentals
 </li>
 
-  <li> Click here <a href="/~m274608/SI350/project/reviews.php"> to look at reviews
+  <li> Click <a href="/~m274608/SI350/project/reviews.php">here</a> to look at reviews
 </li>
 
 

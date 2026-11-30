@@ -71,9 +71,50 @@ if (isset($_GET['row'])) {
 }
 
 
+
 $count = count($data);
 ?>
-<title>Rentals</title>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Rentals</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/Surfboards.html">Surfboards</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/login.html">Login</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/logout.php">Logout</a>
+      </li>
+        <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/account.php">Account</a>
+      </li>
+        <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/contactus.html">Contact Us</a>
+      </li>
+              <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/admin.php">Admin Page</a>
+      </li>
+        <li class="nav-item">
+        <a class="nav-link" href="/~m274608/SI350/project/writereview.php">Write Reveiw/Extension</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
 <style>
     table { border-collapse: collapse; }
     th, td { border: 1px solid #000; padding: 5px; }
@@ -81,6 +122,8 @@ $count = count($data);
     tr.clickable:hover { background: #e8f0fe; }
     tr.clickable a { color: inherit; text-decoration: none; }
 </style>
+
+
 
 <?php if ($count === 0): ?>
     <p>No bookings found.</p>
